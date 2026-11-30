@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thomsonthamanampalli.com/sitemap.xml
+Sitemap: https://thomson-portfolio-six.vercel.app/sitemap.xml

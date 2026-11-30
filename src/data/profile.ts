@@ -12,7 +12,7 @@ export const profile = {
   email: 'thomsonthamanampalli@gmail.com',
   phone: '+91 6304070026',
   phoneHref: 'tel:+916304070026',
-  website: 'https://thomsonthamanampalli.com',
+  website: 'https://thomson-portfolio-six.vercel.app',
   github: 'https://github.com/thomsont944github',
   linkedin: 'https://www.linkedin.com/in/thomson-thamanampalli-9a3729235/',
 

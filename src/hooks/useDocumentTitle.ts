@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 
 const DEFAULT_TITLE = 'Thomson Thamanampalli | Full Stack .NET Developer & Cloud Engineer'
-const SITE_URL = 'https://thomsonthamanampalli.com'
+// Change to 'https://thomsonthamanampalli.com' after connecting the custom domain
+const SITE_URL = 'https://thomson-portfolio-six.vercel.app'
 
 /** Updates the page title, meta description and canonical URL for client-side routes. */
 export function useDocumentMeta(options: { title?: string; description?: string; path?: string } = {}) {
