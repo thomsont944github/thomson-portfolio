@@ -4,8 +4,12 @@ export type Theme = 'dark' | 'light'
 
 const STORAGE_KEY = 'theme'
 
+/** The theme-comparison frame always renders in dark mode and never touches the saved preference. */
+const isPreviewFrame = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/theme-preview')
+
 function readInitialTheme(): Theme {
   if (typeof document === 'undefined') return 'dark'
+  if (isPreviewFrame()) return 'dark'
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
@@ -18,10 +22,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(readInitialTheme)
 
   useEffect(() => {
+    if (isPreviewFrame()) return
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
     root.style.colorScheme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0f1c' : '#f8fafc')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#2e4052' : '#f8f4ee')
     try {
       localStorage.setItem(STORAGE_KEY, theme)
     } catch {
@@ -29,7 +34,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme])
 
-  const toggle = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [])
+  const toggle = useCallback(() => {
+    if (isPreviewFrame()) return
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+  }, [])
   const value = useMemo(() => ({ theme, toggle }), [theme, toggle])
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

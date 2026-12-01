@@ -6,7 +6,9 @@
 export const profile = {
   name: 'Thomson Thamanampalli',
   shortName: 'Thomson',
-  title: 'Full Stack .NET Developer | Cloud Engineer',
+  title: 'Full Stack .NET Developer | Cloud Engineer | Agentic AI & Integration Developer',
+  /** Short version for tight spaces (cards, footer). */
+  shortTitle: 'Full Stack .NET Developer | Cloud Engineer',
   experience: '4+ Years',
   location: 'Guntur, Andhra Pradesh, India',
   email: 'thomsonthamanampalli@gmail.com',
@@ -33,6 +35,16 @@ export const profile = {
   showAvailabilityBadge: false,
 
   headline: 'Building Scalable Applications, Cloud Solutions & Intelligent Integrations.',
+
+  /** One-line hero introduction. */
+  heroIntro:
+    '4+ years building enterprise .NET applications, REST APIs, cloud solutions and AI-powered integrations across healthcare, finance, banking and travel.',
+
+  /** Short About text (2 lines). */
+  aboutSummary: [
+    'I build reliable web applications, REST APIs and enterprise integrations with C#, ASP.NET Core, React, SQL Server and Microsoft Azure.',
+    'Recently: insulin dosing modules for an FDA-cleared clinical platform, Power Automate and Boomi integrations, and a Claude-powered invoice extraction agent.',
+  ],
 
   heroDescription: [
     'I am a Full Stack .NET Developer and Cloud Engineer with 4+ years of experience building enterprise applications, REST APIs, cloud solutions and intelligent automation workflows.',
@@ -69,7 +81,7 @@ export const navLinks = [
   { id: 'architecture', label: 'Architecture' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'ai', label: 'AI & Automation' },
+  { id: 'ai', label: 'AI' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ] as const

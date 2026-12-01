@@ -18,13 +18,7 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative overflow-hidden border-t border-slate-200 dark:border-white/5">
-      {/* Subtle animated background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="animate-blob absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-600/10 blur-3xl" />
-        <div className="animate-blob absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-accent-400/10 blur-3xl [animation-delay:-8s]" />
-        <div className="grid-bg absolute inset-0 opacity-50" />
-      </div>
+    <footer className="relative overflow-hidden border-t border-slate-200 bg-white dark:border-white/[0.06] dark:bg-surface/40">
 
       <div className="container-page relative grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
@@ -32,7 +26,7 @@ export function Footer() {
             <Logo />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            {profile.title}. Building scalable applications, cloud solutions and intelligent integrations.
+            {profile.title}.
           </p>
           <ul className="mt-5 flex gap-2.5">
             {socials.map((s) => (
@@ -55,7 +49,7 @@ export function Footer() {
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
             {navLinks.map((l) => (
               <li key={l.id}>
-                <Link to={{ pathname: '/', hash: `#${l.id}` }} className="text-slate-600 transition hover:text-brand-600 dark:text-slate-400 dark:hover:text-white">
+                <Link to={{ pathname: '/', hash: `#${l.id}` }} className="text-slate-600 transition hover:text-brand-600 dark:text-mist dark:hover:text-coral">
                   {l.label}
                 </Link>
               </li>
@@ -68,9 +62,9 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm">
             {contacts.map((c) => (
               <li key={c.label} className="flex items-start gap-2.5">
-                <c.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+                <c.icon className="mt-0.5 h-4 w-4 shrink-0 text-blush" aria-hidden="true" />
                 {c.href ? (
-                  <a href={c.href} className="break-all text-slate-700 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-white">
+                  <a href={c.href} className="break-all text-slate-700 transition hover:text-brand-600 dark:text-mist dark:hover:text-coral">
                     {c.label}
                   </a>
                 ) : (

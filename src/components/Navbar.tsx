@@ -18,11 +18,11 @@ export function Logo() {
     <span className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 font-mono text-base font-bold text-white shadow-md shadow-brand-600/30"
+        className="font-display grid h-9 w-9 place-items-center rounded-md border-2 border-brand-600 text-2xl leading-none text-brand-600 dark:border-coral dark:text-coral"
       >
         T
       </span>
-      <span className="text-sm font-semibold tracking-tight text-heading dark:text-white">
+      <span className="font-display text-xl tracking-wider text-slate-900 dark:text-white">
         {profile.name}
       </span>
     </span>
@@ -57,17 +57,17 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   }, [open])
 
   const linkClass = (id: string) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition ${
+    `rounded-md px-2.5 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition ${
       active === id
-        ? 'text-brand-600 dark:text-white'
-        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+        ? 'text-brand-600 dark:text-coral'
+        : 'text-slate-600 hover:text-slate-900 dark:text-mist dark:hover:text-coral'
     }`
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? 'border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-white/5 dark:bg-ink-900/80'
+          ? 'border-b border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-white/[0.06] dark:bg-night/85'
           : 'border-b border-transparent'
       }`}
     >
@@ -137,7 +137,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                     onClick={() => setOpen(false)}
                     className={`block rounded-lg px-3 py-3 text-base font-medium ${
                       active === link.id
-                        ? 'bg-brand-50 text-brand-700 dark:bg-white/5 dark:text-white'
+                        ? 'bg-brand-50 text-brand-700 dark:bg-white/5 dark:text-coral'
                         : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5'
                     }`}
                   >

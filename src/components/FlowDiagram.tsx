@@ -39,8 +39,8 @@ export function FlowDiagram({ steps, branches, caption }: FlowDiagramProps) {
                 key={b.label}
                 className={`rounded-xl border px-4 py-2.5 text-center text-sm font-semibold ${
                   b.tone === 'success'
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/10 dark:text-emerald-300'
-                    : 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-300'
+                    ? 'border-brand-600/40 bg-brand-50 text-brand-800 dark:border-coral/50 dark:bg-coral/10 dark:text-coral'
+                    : 'border-slate-300 bg-slate-100 text-slate-700 dark:border-white/20 dark:bg-white/5 dark:text-mist'
                 }`}
               >
                 <span className="block">{b.label}</span>

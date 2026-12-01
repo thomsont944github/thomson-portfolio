@@ -17,6 +17,10 @@ export type Experience = {
   role: string
   period: string
   current?: boolean
+  /** 2–3 short, scannable highlights shown on the homepage timeline. */
+  highlights: string[]
+  /** Key technologies shown on the timeline. */
+  stack: string[]
   summary?: string
   points?: string[]
   tech?: string[]
@@ -27,8 +31,14 @@ export const experiences: Experience[] = [
   {
     company: 'TAOS Digital Pvt Ltd',
     role: 'Cloud Engineer (Full Stack)',
-    period: 'September 2025 – Present',
+    period: 'Sep 2025 – Present',
     current: true,
+    highlights: [
+      "Built core insulin dosing modules for Glytec's FDA-cleared Glucommander platform (400+ US hospitals).",
+      'Built Coupa integrations into QuickBooks Online (Power Automate) and Dynamics 365 Business Central (Boomi).',
+      'Built a Claude Sonnet 4.5 invoice extraction agent in Boomi AgentStudio with human review below 0.85 confidence.',
+    ],
+    stack: ['C#', 'ASP.NET Core', 'EF Core', 'SQL Server', 'Power Automate', 'Boomi', 'Claude'],
     projects: [
       {
         name: 'Key Project: Glytec, USA – Insulin Dosing Platform',
@@ -73,7 +83,13 @@ export const experiences: Experience[] = [
   {
     company: 'Nexturn',
     role: 'Cloud Full Stack Engineer',
-    period: 'May 2022 – August 2025',
+    period: 'May 2022 – Aug 2025',
+    highlights: [
+      'Built REST APIs with .NET Core, ASP.NET MVC and Web API, and front ends with React.',
+      'Wrote SQL Server queries, stored procedures and triggers; administered SQL Server (Always On, clustering, migrations).',
+      'Delivered for health insurance, banking and travel clients.',
+    ],
+    stack: ['.NET Core', 'ASP.NET MVC', 'Web API', 'React', 'SQL Server', 'MySQL'],
     points: [
       'Developed REST APIs using .NET Core, ASP.NET MVC and Web API.',
       'Developed frontend applications using React, JavaScript, HTML5, CSS3 and Bootstrap.',

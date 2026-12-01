@@ -13,10 +13,10 @@ import { useRef, useState, type PointerEvent } from 'react'
 import { profile } from '../data/profile'
 
 const floatingChips = [
-  { Icon: Code2, label: 'C#', className: '-top-4 -left-4', color: 'text-brand-500', delay: '0s' },
-  { Icon: Cloud, label: 'Azure', className: 'top-1/4 -right-6', color: 'text-accent-400', delay: '1.5s' },
-  { Icon: Database, label: 'SQL', className: 'top-[55%] -left-7', color: 'text-emerald-500', delay: '0.8s' },
-  { Icon: Bot, label: 'AI', className: '-bottom-5 right-6', color: 'text-brand-400', delay: '2.2s' },
+  { Icon: Code2, label: 'C#', className: '-top-4 -left-4', color: 'text-brand-600 dark:text-coral', delay: '0s' },
+  { Icon: Cloud, label: 'Azure', className: 'top-1/4 -right-6', color: 'text-brand-600 dark:text-coral', delay: '1.5s' },
+  { Icon: Database, label: 'SQL', className: 'top-[55%] -left-7', color: 'text-brand-600 dark:text-blush', delay: '0.8s' },
+  { Icon: Bot, label: 'AI', className: '-bottom-5 right-6', color: 'text-brand-600 dark:text-blush', delay: '2.2s' },
 ]
 
 function sum(values: MotionValue<number>[]) {
@@ -140,13 +140,12 @@ export function ProfileCard3D() {
           animate(tiltY, 0, { duration: 0.5 })
         }}
       >
-        <div aria-hidden="true" className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand-500/25 via-accent-400/10 to-transparent blur-2xl" />
 
         <motion.div style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }} className="relative">
           {/* FRONT */}
           <div className="relative [backface-visibility:hidden]" style={{ transformStyle: 'preserve-3d' }} aria-hidden={flipped}>
-            <div className="glass glow-border relative !rounded-[2rem] p-4">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-slate-200 dark:bg-ink-800">
+            <div className="glass relative p-3">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-slate-200 dark:bg-ink-800">
                 {error ? (
                   <div role="img" aria-label={profile.name} className="bg-brand-gradient grid h-full w-full place-items-center">
                     <span className="font-mono text-6xl font-bold text-white">TT</span>
@@ -164,15 +163,15 @@ export function ProfileCard3D() {
                     className="h-full w-full object-cover object-[50%_20%]"
                   />
                 )}
-                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950/90 via-ink-950/30 to-transparent" />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/95 via-night/35 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="text-lg font-bold text-white">{profile.name}</p>
-                  <p className="text-sm text-white/80">{profile.title}</p>
+                  <p className="font-display text-3xl text-white">{profile.name}</p>
+                  <p className="text-sm text-blush">{profile.shortTitle}</p>
                 </div>
               </div>
               <div className="mt-4 flex items-center justify-between gap-3 px-1">
                 <span className="flex items-center gap-2 text-sm font-medium text-slate-900 dark:text-white">
-                  <BriefcaseBusiness className="h-4 w-4 text-brand-500" aria-hidden="true" /> {profile.experience} experience
+                  <BriefcaseBusiness className="h-4 w-4 text-blush" aria-hidden="true" /> {profile.experience} experience
                 </span>
                 <span className="badge-brand shrink-0 !py-0.5 whitespace-nowrap">{profile.location.split(',')[0]}, IN</span>
               </div>
@@ -185,7 +184,7 @@ export function ProfileCard3D() {
                 style={{ animationDelay: delay, transform: 'translateZ(60px)' }}
                 className={`absolute [backface-visibility:hidden] ${className}`}
               >
-                <span className="glass animate-float flex items-center gap-1.5 !rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 shadow-lg dark:text-white" style={{ animationDelay: delay }}>
+                <span className="animate-float flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-slate-900 shadow-lg dark:border-blush/40 dark:bg-night dark:text-white" style={{ animationDelay: delay }}>
                   <Icon className={`h-4 w-4 ${color}`} /> {label}
                 </span>
               </span>
@@ -194,16 +193,16 @@ export function ProfileCard3D() {
 
           {/* BACK */}
           <div
-            className="glass glow-border absolute inset-0 flex flex-col justify-between !rounded-[2rem] p-7 [backface-visibility:hidden]"
+            className="glass absolute inset-0 flex flex-col justify-between !bg-white p-7 [backface-visibility:hidden] dark:!bg-surface"
             style={{ transform: 'rotateY(180deg)' }}
             aria-hidden={!flipped}
           >
             <div>
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 font-mono text-xl font-bold text-white shadow-md shadow-brand-600/30">
+              <span className="font-display grid h-12 w-12 place-items-center rounded-md bg-coral text-3xl text-night">
                 T
               </span>
-              <p className="mt-5 text-xl font-bold text-slate-900 dark:text-white">{profile.name}</p>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{profile.title}</p>
+              <p className="font-display mt-5 text-4xl text-slate-900 dark:text-white">{profile.name}</p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{profile.shortTitle}</p>
             </div>
             <dl className="space-y-3">
               {profile.highlights.map((h) => (

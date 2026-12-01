@@ -92,31 +92,32 @@ export function Contact() {
   const fieldClass = (key: keyof Fields) => `input ${errors[key] ? '!border-red-500 focus:!ring-red-500/15' : ''}`
 
   return (
-    <Section id="contact" labelledBy="contact-title" className="bg-section-blue overflow-hidden">
-      <div aria-hidden="true" className="animate-blob pointer-events-none absolute -bottom-40 -right-24 h-[26rem] w-[26rem] rounded-full bg-brand-300/30 blur-3xl dark:bg-brand-600/10" />
+    <Section id="contact" labelledBy="contact-title" className="bg-section-light">
       <SectionHeading
         id="contact-title"
+        index="08"
         eyebrow="Contact"
-        title="Let's build something reliable together."
-        description="Whether you are hiring for a .NET, cloud or integration role, or want to talk about Agentic AI in enterprise workflows, I'd be glad to hear from you."
+        title="Let's talk"
+        highlight="talk"
+        description="Hiring for a .NET, cloud or integration role? I'd be glad to hear from you."
       />
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
-          <div className="glass glow-border h-full p-6 sm:p-8">
-            <h3 className="text-lg font-semibold">{profile.name}</h3>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{profile.title}</p>
+          <div className="glass h-full p-6 sm:p-8">
+            <h3 className="font-display text-3xl">{profile.name}</h3>
+            <p className="mt-1 text-sm text-brand-700 dark:text-coral">{profile.shortTitle}</p>
 
             <ul className="mt-8 space-y-5">
               {contactItems.map((item) => (
                 <li key={item.label} className="flex items-start gap-4">
-                  <span className="bg-brand-gradient grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-indigo-500/25">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-blush/50 text-brand-600 dark:text-coral">
                     <item.icon className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-mono text-xs tracking-wider text-slate-500 uppercase">{item.label}</p>
                     {item.href ? (
-                      <a href={item.href} className="font-medium break-all text-heading hover:text-brand-600 dark:text-white dark:hover:text-brand-300">
+                      <a href={item.href} className="font-medium break-all text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-coral">
                         {item.value}
                       </a>
                     ) : (
@@ -135,7 +136,7 @@ export function Contact() {
                 <GitHubIcon className="h-4 w-4" /> GitHub
               </a>
               <button type="button" onClick={copyEmail} className="btn btn-ghost !px-3 !py-2.5" aria-live="polite">
-                {copied ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+                {copied ? <CheckCircle2 className="h-4 w-4 text-blush" /> : <Copy className="h-4 w-4" />}
                 {copied ? 'Email copied' : 'Copy email'}
               </button>
             </div>
@@ -232,7 +233,7 @@ export function Contact() {
 
             <div aria-live="polite" className="mt-4 empty:hidden">
               {status === 'sent' && (
-                <p className="flex items-center gap-2 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">
+                <p className="flex items-center gap-2 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-800 dark:bg-coral/10 dark:text-coral">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Thanks – your message has been sent. I'll reply soon.
                 </p>
               )}

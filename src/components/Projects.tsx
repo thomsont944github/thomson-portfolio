@@ -23,17 +23,17 @@ export function Projects() {
   const countFor = (f: Filter) => (f === 'All' ? projects.length : projects.filter((p) => p.categories.includes(f)).length)
 
   return (
-    <Section id="projects" labelledBy="projects-title" className="bg-section-light overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute top-1/4 -right-40 h-[28rem] w-[28rem] rounded-full bg-lavender-300/25 blur-3xl dark:bg-lavender-500/10" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 -left-40 h-[24rem] w-[24rem] rounded-full bg-accent-400/15 blur-3xl" />
+    <Section id="projects" labelledBy="projects-title" className="bg-section-blue">
       <SectionHeading
         id="projects-title"
-        eyebrow="Featured projects"
-        title="Selected work & case studies"
-        description="Enterprise projects I have contributed to. Click a card for a quick view, or open the full case study – without exposing confidential client details."
+        index="05"
+        eyebrow="Projects"
+        title="Selected work"
+        highlight="work"
+        description="Eight enterprise projects. Open any card for the full details."
       />
 
-      <div role="group" aria-label="Filter projects by category" className="mb-10 flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter projects by category" className="mb-8 flex flex-wrap gap-2">
         {filters.map((f) => {
           const selected = filter === f
           return (
@@ -42,14 +42,14 @@ export function Projects() {
               type="button"
               onClick={() => setFilter(f)}
               aria-pressed={selected}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+              className={`rounded-md border px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] uppercase transition ${
                 selected
-                  ? 'border-brand-600 bg-brand-600 text-white shadow-md shadow-indigo-500/25'
-                  : 'border-slate-300 bg-white/80 text-slate-700 backdrop-blur hover:border-lavender-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-lavender-400/50'
+                  ? 'border-brand-600 bg-brand-600 text-white dark:border-coral dark:bg-coral dark:text-night'
+                  : 'border-slate-300 bg-transparent text-slate-700 hover:border-brand-600 dark:border-white/15 dark:text-mist dark:hover:border-coral dark:hover:text-coral'
               }`}
             >
               {f}
-              <span className={`ml-2 font-mono text-xs ${selected ? 'text-white/80' : 'text-slate-400'}`}>{countFor(f)}</span>
+              <span className={`ml-2 font-mono text-xs ${selected ? 'opacity-70' : 'text-slate-400'}`}>{countFor(f)}</span>
             </button>
           )
         })}
@@ -59,10 +59,10 @@ export function Projects() {
         Showing {visible.length} project{visible.length === 1 ? '' : 's'}
       </p>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <AnimatePresence initial={false}>
           {visible.map((p) => (
-            <ProjectCard key={p.slug} project={p} onOpen={setOpenSlug} />
+            <ProjectCard key={p.slug} project={p} index={projects.indexOf(p)} onOpen={setOpenSlug} />
           ))}
         </AnimatePresence>
       </div>

@@ -1,3 +1,4 @@
+import { resolveColor, usePalette } from '../../theme/palette'
 import { Billboard, Float, Text } from '@react-three/drei'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { useRef } from 'react'
@@ -90,8 +91,10 @@ export function InteractiveNode({
     onSelect?.(id)
   }
 
-  const labelColor = dark ? '#f8fafc' : '#0f172a'
-  const outline = dark ? '#0a0f1c' : '#ffffff'
+  const palette = usePalette()
+  color = resolveColor(color, palette)
+  const labelColor = dark ? '#ffffff' : palette.night
+  const outline = dark ? palette.night : '#ffffff'
   const yOffset = labelOffset ?? -(size + 0.42)
 
   const body = (

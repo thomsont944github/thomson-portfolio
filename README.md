@@ -3,7 +3,8 @@
 Personal portfolio of **Thomson Thamanampalli**, Full Stack .NET Developer | Cloud Engineer.
 A fast, static, responsive single-page site with case-study pages, built for UK and international recruiters and hiring managers.
 
-- Premium dark theme (default) – deep ink background with electric-blue and cyan accents – plus a light-mode toggle
+- Minimal dark design using a fixed palette – #2E4052 slate blue, #F0E5D8 cream, #A5C9CA sea glass, #D9BF77 sand gold, #C84B31 rust ("Coastal & Earthy") (all defined once in `src/index.css`) – with Bebas Neue display type and Barlow body text (self-hosted), plus a light-mode toggle
+- Concise content: short About, compact skills, 3-bullet experience timeline, and an 8-card project gallery where each card opens a full detail view
 - Hero: interactive 3D profile card (tilts with the mouse, drag to spin 360°, flips to a details side)
 - About: interactive 3D orbit (React Three Fiber) with the profile photo and orbiting technology chips
 - Three diagrams you can rotate a full 360° – Technology Ecosystem, Cloud Architecture and AI Agent Workflow
@@ -191,3 +192,6 @@ The content is taken from Thomson's CV. No statistics, testimonials, client logo
 ---
 
 Designed & Developed by Thomson Thamanampalli.
+
+## Theme comparison tool (local only)
+Open `http://localhost:5173/theme-preview` while `npm run dev` is running to compare five colour palettes on the real homepage (defined in `src/theme/themes.ts`). The active site theme lives in `src/index.css` (`@theme` tokens) and `DEFAULT_PALETTE` in `src/theme/palette.ts` (used by the 3D scenes) – keep the two in sync.

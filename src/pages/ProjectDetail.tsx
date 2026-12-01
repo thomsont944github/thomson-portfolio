@@ -72,7 +72,7 @@ export default function ProjectDetail() {
               </span>
             ))}
           </div>
-          <h1 className="mt-5 text-3xl leading-tight font-extrabold sm:text-5xl">{project.title}</h1>
+          <h1 className="font-display mt-5 text-5xl leading-none sm:text-7xl">{project.title}</h1>
           <p className="mt-3 text-lg text-slate-600 dark:text-slate-400">{project.subtitle}</p>
 
           <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">

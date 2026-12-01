@@ -1,50 +1,47 @@
 import { Banknote, Bot, Database, HeartPulse, Landmark, Plane, Receipt, ShieldPlus, type LucideIcon } from 'lucide-react'
 
-type Visual = { icon: LucideIcon; from: string; to: string; accent: string }
-
-/** Original, generic illustration styles per project (no client branding or screenshots). */
-const VISUALS: Record<string, Visual> = {
-  'glytec-glucommander': { icon: HeartPulse, from: '#1d4ed8', to: '#3b82f6', accent: '#22d3ee' },
-  'coupa-quickbooks-online': { icon: Receipt, from: '#2563eb', to: '#06b6d4', accent: '#5b9bff' },
-  'coupa-business-central': { icon: Banknote, from: '#1e40af', to: '#22d3ee', accent: '#3b82f6' },
-  'ai-invoice-extraction-agent': { icon: Bot, from: '#1e3a8a', to: '#2563eb', accent: '#22d3ee' },
-  'fhpl-health-insurance': { icon: ShieldPlus, from: '#0891b2', to: '#2563eb', accent: '#67e8f9' },
-  'core-banking-migration': { icon: Landmark, from: '#1e3a8a', to: '#1d4ed8', accent: '#22d3ee' },
-  makemytrip: { icon: Plane, from: '#06b6d4', to: '#3b82f6', accent: '#8ab8ff' },
-  otis: { icon: Database, from: '#059669', to: '#2563eb', accent: '#22d3ee' },
+/** Domain icon per project – original, generic artwork (no client branding or screenshots). */
+const ICONS: Record<string, LucideIcon> = {
+  'glytec-glucommander': HeartPulse,
+  'coupa-quickbooks-online': Receipt,
+  'coupa-business-central': Banknote,
+  'ai-invoice-extraction-agent': Bot,
+  'fhpl-health-insurance': ShieldPlus,
+  'core-banking-migration': Landmark,
+  makemytrip: Plane,
+  otis: Database,
 }
 
-const DEFAULT: Visual = { icon: Database, from: '#2563eb', to: '#06b6d4', accent: '#22d3ee' }
-
-function getVisual(slug: string) {
-  return VISUALS[slug] ?? DEFAULT
-}
-
-/** Abstract gradient artwork with a floating domain icon, used on project cards and the project modal. */
-export function ProjectVisual({ slug, className = '' }: { slug: string; className?: string }) {
-  const v = getVisual(slug)
-  const Icon = v.icon
+/** Small outlined icon tile used on project cards. */
+export function ProjectIcon({ slug }: { slug: string }) {
+  const Icon = ICONS[slug] ?? Database
   return (
-    <div
+    <span
       aria-hidden="true"
-      className={`relative overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(135deg, ${v.from}, ${v.to})` }}
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-blush/50 text-brand-600 dark:text-coral"
     >
-      <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id={`dots-${slug}`} width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.2" fill="white" opacity="0.45" />
-          </pattern>
-        </defs>
-        <rect width="400" height="200" fill={`url(#dots-${slug})`} />
-        <circle cx="330" cy="40" r="90" fill="none" stroke="white" strokeOpacity="0.35" />
-        <circle cx="330" cy="40" r="55" fill="none" stroke="white" strokeOpacity="0.25" />
-        <circle cx="60" cy="190" r="70" fill={v.accent} fillOpacity="0.35" />
-        <path d="M0 140 C 90 100, 160 180, 260 120 S 400 110, 400 110" stroke="white" strokeOpacity="0.5" fill="none" strokeWidth="1.5" />
-      </svg>
-      <div className="absolute inset-0 grid place-items-center">
-        <span className="animate-float grid h-16 w-16 place-items-center rounded-2xl border border-white/40 bg-white/20 text-white shadow-xl backdrop-blur-md">
-          <Icon className="h-8 w-8" />
+      <Icon className="h-4.5 w-4.5" />
+    </span>
+  )
+}
+
+/** Header artwork for the project detail view: grey panel, fine grid and a coral domain icon. */
+export function ProjectVisual({ slug, className = '' }: { slug: string; className?: string }) {
+  const Icon = ICONS[slug] ?? Database
+  return (
+    <div aria-hidden="true" className={`relative overflow-hidden bg-surface ${className}`}>
+      <div
+        className="absolute inset-0 opacity-60"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgb(214 214 214 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgb(214 214 214 / 0.06) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      />
+      <div className="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_70%_50%,rgba(245,143,124,0.14),transparent_60%)]" />
+      <div className="absolute inset-0 flex items-center px-8">
+        <span className="grid h-14 w-14 place-items-center rounded-lg border border-coral/50 text-coral">
+          <Icon className="h-7 w-7" />
         </span>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { resolveColor, usePalette } from '../../theme/palette'
 import { Line } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
@@ -21,7 +22,7 @@ type FlowEdgeProps = {
 export function FlowEdge({
   from,
   to,
-  color = '#5b9bff',
+  color = '#f2c4ce',
   arc = 0.6,
   particles = 3,
   animate = true,
@@ -29,6 +30,8 @@ export function FlowEdge({
   showArrow = true,
   dashed,
 }: FlowEdgeProps) {
+  const palette = usePalette()
+  color = resolveColor(color, palette)
   const curve = useMemo(() => {
     const a = new THREE.Vector3(...from)
     const b = new THREE.Vector3(...to)

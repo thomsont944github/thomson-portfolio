@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { Hand, Info, X } from 'lucide-react'
 import { Suspense, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { DiagramCategory, DiagramEdge, DiagramNode } from '../../data/diagrams'
+import { resolveColor, usePalette } from '../../theme/palette'
 import { isSmallScreen, prefersReducedMotion } from './capabilities'
 import { FlowEdge } from './FlowEdge'
 import { InteractiveNode } from './InteractiveNode'
@@ -48,6 +49,7 @@ export default function DiagramViewer({
   initialSelected = null,
   fitHalfWidth = 4.6,
 }: DiagramViewerProps) {
+  const palette = usePalette()
   const reduce = useMemo(() => prefersReducedMotion(), [])
   const lowDetail = useMemo(() => isSmallScreen(), [])
   const animate = !reduce
@@ -68,8 +70,8 @@ export default function DiagramViewer({
   return (
     <div>
       <div
-        className={`glass relative overflow-hidden !rounded-3xl ${heightClass} ${
-          dark ? '' : 'bg-gradient-to-br from-white via-brand-50/50 to-white'
+        className={`glass relative overflow-hidden  ${heightClass} ${
+          dark ? 'dark !bg-night' : '!bg-white'
         }`}
       >
         <Canvas
@@ -83,7 +85,7 @@ export default function DiagramViewer({
         >
           <ambientLight intensity={dark ? 0.55 : 0.8} />
           <directionalLight position={[5, 8, 6]} intensity={dark ? 1.3 : 1.6} />
-          <pointLight position={[-6, -3, -4]} intensity={dark ? 30 : 15} color="#22d3ee" />
+          <pointLight position={[-6, -3, -4]} intensity={dark ? 30 : 15} color={palette.coral} />
           <Suspense fallback={null}>
             {renderExtras?.({ dark, animate, lowDetail })}
             {edgeList.map((e) => {
@@ -137,7 +139,7 @@ export default function DiagramViewer({
         </Canvas>
 
         {/* Hint */}
-        <p className="glass pointer-events-none absolute top-3 left-3 hidden items-center gap-1.5 !rounded-full px-3 py-1.5 font-mono text-[11px] text-slate-600 sm:flex dark:text-slate-300">
+        <p className="glass pointer-events-none absolute top-3 left-3 hidden items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] text-slate-600 sm:flex dark:text-slate-300">
           <Hand className="h-3.5 w-3.5" aria-hidden="true" />
           Drag to rotate 360° · click a node
         </p>
@@ -157,7 +159,7 @@ export default function DiagramViewer({
           {info && (
             <div className="glass pointer-events-auto relative w-full max-w-md p-4 pr-10 sm:p-5 sm:pr-12">
               <p className="flex items-center gap-2 text-sm font-semibold text-heading dark:text-white">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: info.color }} aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: resolveColor(info.color, palette) }} aria-hidden="true" />
                 {info.label}
                 {info.category && <span className="font-mono text-[11px] font-normal text-slate-500 dark:text-slate-400">· {info.category}</span>}
               </p>
@@ -196,11 +198,11 @@ export default function DiagramViewer({
             aria-pressed={selected === n.id}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
               selected === n.id
-                ? 'border-brand-600 bg-brand-600 text-white shadow-md shadow-indigo-500/25'
+                ? 'border-brand-600 bg-brand-600 text-white '
                 : 'border-slate-200 bg-white/70 text-slate-700 hover:border-lavender-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:border-lavender-400/50'
             }`}
           >
-            <span className="h-2 w-2 rounded-full" style={{ background: n.color }} aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full" style={{ background: resolveColor(n.color, palette) }} aria-hidden="true" />
             {n.label}
           </button>
         ))}
@@ -212,7 +214,7 @@ export default function DiagramViewer({
             <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Colour legend">
               {categories.map((c) => (
                 <li key={c.name} className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="h-2.5 w-2.5 rounded-sm" style={{ background: c.color }} aria-hidden="true" />
+                  <span className="h-2.5 w-2.5 rounded-sm" style={{ background: resolveColor(c.color, palette) }} aria-hidden="true" />
                   {c.name}
                 </li>
               ))}

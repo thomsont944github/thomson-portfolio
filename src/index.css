@@ -1,86 +1,120 @@
 @import 'tailwindcss';
 
 /*
- * ORIGINAL THEME (restored): dark by default – deep ink background, electric blue + cyan accents.
- * Class-based dark mode, toggled on <html>.
+ * PALETTE – "Coastal & Earthy" (single source of truth)
+ *   #2E4052  deep slate blue – primary background            → --color-night
+ *   (derived) slate surface  – alternate bands / cards        → --color-surface
+ *   #F0E5D8  warm cream      – body text                      → --color-mist
+ *   #A5C9CA  sea glass       – highlighted words              → --color-blush
+ *   #D9BF77  sand gold       – name, buttons, active, stats   → --color-coral
+ *   #C84B31  rust            – small markers / separators     → --color-spark
+ *
+ * Dark is the default. Class-based dark mode toggled on <html>.
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Self-hosted display + body fonts (no external font requests) */
+@font-face { font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/barlow-latin-700-normal.woff2') format('woff2'); }
+
+
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Barlow', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bebas Neue', 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* ---------- Original brand palette ---------- */
-  --color-ink-950: #060a14;
-  --color-ink-900: #0a0f1c;
-  --color-ink-850: #0e1526;
-  --color-ink-800: #121b30;
-  --color-ink-700: #1c2742;
-  --color-ink-600: #2a3756;
+  /* Core palette */
+  --color-night: #2e4052;
+  --color-surface: #3f5363;
+  --color-mist: #f0e5d8;
+  --color-blush: #a5c9ca;
+  --color-coral: #d9bf77;
+  /* Secondary roles (default to the palette above; the theme-preview page can override them) */
+  --color-spark: #c84b31;
+  --color-stat: #d9bf77;
 
-  --color-brand-50: #eef5ff;
-  --color-brand-100: #d9e8ff;
-  --color-brand-200: #b9d4ff;
-  --color-brand-300: #8ab8ff;
-  --color-brand-400: #5b9bff;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
+  /* Neutral scale derived from the palette (replaces Tailwind's blue-tinted slate) */
+  --color-slate-50: #f8f4ee;
+  --color-slate-100: #efe8de;
+  --color-slate-200: #e6ddd1;
+  --color-slate-300: #d9d1c8;
+  --color-slate-400: #acaba9;
+  --color-slate-500: #8f9295;
+  --color-slate-600: #727a81;
+  --color-slate-700: #3a4d5e;
+  --color-slate-800: #354859;
+  --color-slate-900: #2e4052;
 
-  --color-accent-300: #67e8f9;
-  --color-accent-400: #22d3ee;
-  --color-accent-500: #06b6d4;
+  /* Dark surfaces */
+  --color-ink-950: #253342;
+  --color-ink-900: #2e4052;
+  --color-ink-850: #344758;
+  --color-ink-800: #374a5b;
+  --color-ink-700: #3f5363;
+  --color-ink-600: #5a6975;
 
-  /*
-   * Aliases used by the 3D/interactive components, mapped back onto the original palette
-   * so no pastel/lavender tones appear anywhere.
-   */
-  --color-heading: #0f172a; /* = slate-900, original heading colour (light mode) */
-  --color-muted: #64748b;
-  --color-canvas: #f8fafc; /* = slate-50, original light background */
+  /* Coral scale: 300–500 = #F58F7C; 600+ are deeper corals for text on light backgrounds */
+  --color-brand-50: #faf7ef;
+  --color-brand-100: #f6efdd;
+  --color-brand-200: #e8d9ad;
+  --color-brand-300: #d9bf77;
+  --color-brand-400: #d9bf77;
+  --color-brand-500: #d9bf77;
+  --color-brand-600: #776941;
+  --color-brand-700: #625636;
+  --color-brand-800: #50472c;
+  --color-brand-900: #413924;
 
-  --color-lavender-50: #eef5ff;
-  --color-lavender-100: #d9e8ff;
-  --color-lavender-200: #b9d4ff;
-  --color-lavender-300: #8ab8ff;
-  --color-lavender-400: #5b9bff;
-  --color-lavender-500: #3b82f6;
-  --color-lavender-600: #2563eb;
+  /* Pink accents */
+  --color-accent-300: #a5c9ca;
+  --color-accent-400: #a5c9ca;
+  --color-accent-500: #d9bf77;
 
-  --color-indigo-50: #eef5ff;
-  --color-indigo-100: #d9e8ff;
-  --color-indigo-200: #b9d4ff;
-  --color-indigo-300: #8ab8ff;
-  --color-indigo-400: #5b9bff;
-  --color-indigo-500: #3b82f6;
-  --color-indigo-600: #2563eb;
-  --color-indigo-700: #1d4ed8;
-  --color-indigo-800: #1e40af;
-  --color-indigo-900: #1e3a8a;
+  /* Legacy aliases used in components → mapped onto the same palette */
+  --color-heading: #2e4052;
+  --color-muted: #8f9295;
+  --color-canvas: #f8f4ee;
+  --color-indigo-50: #faf7ef;
+  --color-indigo-100: #f6efdd;
+  --color-indigo-200: #e8d9ad;
+  --color-indigo-300: #d9bf77;
+  --color-indigo-400: #d9bf77;
+  --color-indigo-500: #d9bf77;
+  --color-indigo-600: #776941;
+  --color-indigo-700: #625636;
+  --color-indigo-800: #50472c;
+  --color-indigo-900: #413924;
+  --color-lavender-50: #faf7ef;
+  --color-lavender-100: #f6efdd;
+  --color-lavender-200: #a5c9ca;
+  --color-lavender-300: #a5c9ca;
+  --color-lavender-400: #a5c9ca;
+  --color-lavender-500: #d9bf77;
+  --color-lavender-600: #776941;
+  --color-fuchsia-300: #a5c9ca;
+  --color-fuchsia-400: #a5c9ca;
+  --color-fuchsia-500: #d9bf77;
+  --color-navy-950: #253342;
+  --color-navy-900: #2e4052;
+  --color-navy-800: #344758;
+  --color-navy-700: #3f5363;
 
-  --color-fuchsia-300: #67e8f9;
-  --color-fuchsia-400: #22d3ee;
-  --color-fuchsia-500: #06b6d4;
+  /* Crisper, less "bubbly" corners */
+  --radius-md: 0.3rem;
+  --radius-lg: 0.4rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.6rem;
+  --radius-3xl: 0.75rem;
 
-  --color-navy-950: #060a14;
-  --color-navy-900: #0a0f1c;
-  --color-navy-800: #0e1526;
-  --color-navy-700: #121b30;
-
-  --animate-blob: blob 18s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
-  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee: marquee 36s linear infinite;
 
-  @keyframes blob {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(30px, -40px) scale(1.08); }
-    66% { transform: translate(-25px, 20px) scale(0.95); }
-  }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-8px); }
   }
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -88,9 +122,9 @@
   }
 }
 
-/* Original logo / highlight gradient: brand blue → cyan */
+/* Flat accent fill (used by small icon tiles / logo) */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  background-color: #d9bf77;
 }
 
 @layer base {
@@ -101,21 +135,21 @@
   }
 
   body {
-    @apply bg-slate-50 font-sans text-slate-700 antialiased transition-colors duration-300;
-    @apply dark:bg-ink-900 dark:text-slate-300;
+    @apply bg-slate-50 font-sans text-[17px] text-slate-700 antialiased transition-colors duration-300;
+    @apply dark:bg-night dark:text-mist;
   }
 
   h1, h2, h3, h4 {
     @apply text-slate-900 dark:text-white;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
-    @apply bg-brand-500/30 text-slate-900 dark:text-white;
+    @apply bg-coral/30 text-slate-900 dark:text-white;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    @apply outline-2 outline-offset-2 outline-blush dark:outline-coral;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -137,125 +171,98 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  /* ---------- Section backgrounds (original alternating rhythm) ---------- */
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Section bands: black / charcoal rhythm ---------- */
   .bg-section-light,
-  .bg-section-lavender {
-    /* original default page background */
+  .bg-section-lavender,
+  .bg-section-navy {
     background: transparent;
   }
   .bg-section-blue {
-    /* original alternate band */
-    @apply bg-white/60 dark:bg-ink-950/40;
-  }
-  .bg-section-navy {
-    /* original page background with the subtle brand glow used in the original hero */
-    background-color: transparent;
-    background-image: radial-gradient(50rem 26rem at 15% 0%, rgb(37 99 235 / 0.1), transparent 65%),
-      radial-gradient(40rem 24rem at 100% 100%, rgb(34 211 238 / 0.06), transparent 60%);
+    @apply border-y border-slate-200 bg-slate-100 dark:border-white/[0.05] dark:bg-surface/30;
   }
 
-  /* ---------- Surfaces (original card) ---------- */
-  .card {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
-    @apply dark:border-white/8 dark:bg-ink-850/80 dark:shadow-none;
-  }
-
-  /* glass = original card with a light backdrop blur */
+  /* ---------- Surfaces ---------- */
+  .card,
   .glass {
-    @apply rounded-2xl border border-slate-200 bg-white/90 shadow-sm backdrop-blur-md;
-    @apply dark:border-white/8 dark:bg-ink-850/80 dark:shadow-none;
+    @apply rounded-xl border border-slate-200 bg-white;
+    @apply dark:border-white/[0.08] dark:bg-surface/45;
   }
 
   .card-hover {
-    @apply transition duration-300 hover:-translate-y-1 hover:border-brand-400/60 hover:shadow-lg hover:shadow-brand-500/5;
-    @apply dark:hover:border-brand-400/40 dark:hover:shadow-brand-500/10;
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-blush;
+    @apply dark:hover:border-blush/70;
   }
 
-  /* Subtle blue → cyan edge glow (original accents) */
+  /* kept for compatibility – now a plain hover border, no glow */
   .glow-border {
-    position: relative;
-    isolation: isolate;
-  }
-  .glow-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgb(59 130 246 / 0.7), transparent 45%, transparent 60%, rgb(34 211 238 / 0.6));
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.35;
-    transition: opacity 0.3s ease;
-  }
-  .glow-border:hover::before {
-    opacity: 0.9;
+    @apply transition-colors duration-300 hover:border-blush dark:hover:border-blush/70;
   }
 
-  /* Original hero highlight: brand-500 → accent-400 */
+  /* highlighted words: solid cyan (teal in light mode) */
   .text-gradient {
-    background-image: linear-gradient(90deg, #3b82f6, #22d3ee);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    @apply text-brand-600 dark:text-coral;
   }
 
-  /* ---------- Badges & buttons (original) ---------- */
+  /* ---------- Badges & buttons ---------- */
   .badge {
-    @apply inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-xs font-medium;
+    @apply inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-xs;
     @apply border-slate-200 bg-slate-100 text-slate-700;
-    @apply dark:border-white/10 dark:bg-white/5 dark:text-slate-300;
+    @apply dark:border-white/10 dark:bg-white/[0.03] dark:text-mist;
   }
 
   .badge-brand {
-    @apply inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-xs font-medium;
-    @apply border-brand-200 bg-brand-50 text-brand-700;
-    @apply dark:border-brand-400/25 dark:bg-brand-500/10 dark:text-brand-300;
+    @apply inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] tracking-wider uppercase;
+    @apply border-blush/40 bg-transparent text-brand-600;
+    @apply dark:border-blush/50 dark:text-blush;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200;
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold tracking-[0.12em] uppercase transition duration-200;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush;
   }
 
   .btn-primary {
-    @apply bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-500;
+    @apply bg-coral hover:bg-brand-200;
+    color: var(--on-coral, var(--color-night));
   }
 
   .btn-secondary {
-    @apply border border-slate-300 bg-white text-slate-800 hover:border-brand-400 hover:text-brand-700;
-    @apply dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-brand-400/60 dark:hover:bg-white/10 dark:hover:text-white;
+    @apply border border-slate-700 bg-transparent text-slate-900 hover:border-brand-600 hover:text-brand-600;
+    @apply dark:border-blush/70 dark:text-mist dark:hover:border-coral dark:hover:text-coral;
   }
 
   .btn-ghost {
-    @apply text-slate-700 hover:text-brand-600 dark:text-slate-300 dark:hover:text-white;
+    @apply text-slate-700 hover:text-brand-600 dark:text-mist dark:hover:text-coral;
   }
 
   .icon-btn {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border transition;
-    @apply border-slate-200 bg-white text-slate-600 hover:border-brand-400 hover:text-brand-600;
-    @apply dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-brand-400/50 dark:hover:text-white;
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-md border transition;
+    @apply border-slate-300 bg-transparent text-slate-600 hover:border-brand-600 hover:text-brand-600;
+    @apply dark:border-white/12 dark:text-mist dark:hover:border-coral dark:hover:text-coral;
   }
 
   .eyebrow {
-    @apply font-mono text-xs font-medium tracking-[0.2em] text-brand-600 uppercase dark:text-accent-400;
+    @apply font-mono text-xs font-medium tracking-[0.25em] text-brand-600 uppercase dark:text-blush;
   }
 
   .input {
-    @apply w-full rounded-xl border px-4 py-3 text-sm transition outline-none;
-    @apply border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
-    @apply dark:border-white/10 dark:bg-ink-900/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-brand-400;
+    @apply w-full rounded-md border px-4 py-3 text-sm transition outline-none;
+    @apply border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20;
+    @apply dark:border-white/10 dark:bg-night dark:text-white dark:placeholder:text-slate-500 dark:focus:border-coral dark:focus:ring-coral/15;
   }
 
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+      linear-gradient(to right, rgb(240 229 216 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(240 229 216 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
   }
 }

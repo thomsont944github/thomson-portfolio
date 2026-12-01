@@ -24,6 +24,8 @@ export type Project = {
   domain: string
   categories: ProjectCategory[]
   featured?: boolean
+  /** One short line for the project gallery card. */
+  tagline: string
   summary: string
   overview: string[]
   problem: string
@@ -39,6 +41,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'glytec-glucommander',
+    tagline: 'Insulin dosing modules with FDA audit history.',
     title: 'Glytec – Glucommander Insulin Dosing Platform',
     subtitle: 'FDA-cleared clinical decision support software',
     company: 'TAOS Digital',
@@ -80,6 +83,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'coupa-quickbooks-online',
+    tagline: 'Power Automate flows syncing Coupa payments to QuickBooks.',
     title: 'Coupa to QuickBooks Online Integration',
     subtitle: 'Automated payment sync with Power Automate',
     company: 'TAOS Digital',
@@ -118,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'coupa-business-central',
+    tagline: 'Boomi sync of Coupa Pay payments into Business Central.',
     title: 'Coupa to Microsoft Dynamics 365 Business Central',
     subtitle: 'Vendor payment synchronisation with Boomi',
     company: 'TAOS Digital',
@@ -149,6 +154,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-invoice-extraction-agent',
+    tagline: 'Claude agent extracting invoice data, with human review.',
     title: 'AI-Powered Invoice Extraction Agent',
     subtitle: 'Claude Sonnet 4.5 agent in Boomi AgentStudio',
     company: 'TAOS Digital',
@@ -190,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fhpl-health-insurance',
+    tagline: 'Claims, revenue, expense and P&L system.',
     title: 'FHPL Health Insurance (Apollo)',
     subtitle: 'Claims, revenue, expense and P&L system',
     company: 'Nexturn',
@@ -217,6 +224,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'core-banking-migration',
+    tagline: 'Customer, application, auth and session services.',
     title: 'Core Banking Migration',
     subtitle: 'Customer, application and session services',
     company: 'Nexturn',
@@ -240,6 +248,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'makemytrip',
+    tagline: 'Web APIs for hotel, bus and flight booking.',
     title: 'MakeMyTrip',
     subtitle: 'Booking APIs for hotels, buses and flights',
     company: 'Nexturn',
@@ -259,6 +268,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'otis',
+    tagline: 'SQL Server Always On, clustering and migrations.',
     title: 'OTIS',
     subtitle: 'SQL Server administration',
     company: 'Nexturn',

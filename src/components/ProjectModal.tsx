@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, CalendarDays, CheckCircle2, Lightbulb, Target, Wrench, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, Cpu, Layers, Lightbulb, Target, Wrench, X } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Project } from '../data/projects'
@@ -13,8 +13,8 @@ type ProjectModalProps = {
 function Block({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
     <section>
-      <h3 className="flex items-center gap-2 text-sm font-bold tracking-wide text-heading uppercase dark:text-white">
-        <span className="text-indigo-500 dark:text-lavender-300">{icon}</span>
+      <h3 className="flex items-center gap-2 font-mono text-xs font-medium tracking-[0.18em] text-brand-700 uppercase dark:text-coral">
+        <span aria-hidden="true">{icon}</span>
         {title}
       </h3>
       <div className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{children}</div>
@@ -27,7 +27,7 @@ function List({ items }: { items: string[] }) {
     <ul className="space-y-2">
       {items.map((it) => (
         <li key={it} className="flex gap-2.5">
-          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blush" />
           <span>{it}</span>
         </li>
       ))}
@@ -82,7 +82,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+          <div className="absolute inset-0 bg-night/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
           <motion.div
             ref={dialogRef}
             role="dialog"
@@ -94,14 +94,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}
             style={{ transformPerspective: 1000 }}
-            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl outline-none sm:rounded-3xl dark:bg-ink-850"
+            className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-xl border border-slate-200 bg-white shadow-2xl outline-none sm:rounded-xl dark:border-white/10 dark:bg-night"
           >
             <div className="relative shrink-0">
-              <ProjectVisual slug={project.slug} className="h-36 sm:h-44" />
+              <ProjectVisual slug={project.slug} className="h-24 sm:h-28" />
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-xl border border-white/40 bg-white/25 text-white backdrop-blur-md transition hover:bg-white/40"
+                className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-md border border-white/20 bg-night/60 text-white transition hover:border-coral hover:text-coral"
                 aria-label="Close project details"
               >
                 <X className="h-5 w-5" />
@@ -116,10 +116,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </span>
                 ))}
               </div>
-              <h2 id="project-modal-title" className="mt-4 text-2xl leading-tight font-extrabold sm:text-3xl">
+              <h2 id="project-modal-title" className="font-display mt-4 text-4xl leading-none sm:text-5xl">
                 {project.title}
               </h2>
-              <p className="mt-1.5 text-slate-500 dark:text-slate-400">
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                 {project.company} · {project.domain}
                 {project.period && (
                   <span className="ml-2 inline-flex items-center gap-1 font-mono text-xs">
@@ -128,50 +128,47 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 )}
               </p>
 
-              <div className="mt-6 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {project.overview.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-
-              <div className="mt-7 grid gap-7 sm:grid-cols-2">
+              <div className="mt-8 space-y-7">
+                <Block icon={<Layers className="h-4 w-4" />} title="Overview">
+                  <div className="space-y-2">
+                    {project.overview.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </Block>
                 <Block icon={<Target className="h-4 w-4" />} title="Business problem">
                   <p>{project.problem}</p>
                 </Block>
-                <Block icon={<Lightbulb className="h-4 w-4" />} title="Technical challenges">
+                <Block icon={<CheckCircle2 className="h-4 w-4" />} title="My role & responsibilities">
+                  <List items={project.contribution} />
+                </Block>
+                <Block icon={<Cpu className="h-4 w-4" />} title="Technical implementation">
+                  <List items={project.implementation} />
+                </Block>
+                <Block icon={<Wrench className="h-4 w-4" />} title="Technologies">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <li key={t} className="badge">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </Block>
+                <Block icon={<Lightbulb className="h-4 w-4" />} title={project.outcome ? 'Key contributions & outcome' : 'Key engineering challenges'}>
+                  {project.outcome && <p className="mb-3">{project.outcome}</p>}
                   <List items={project.challenges} />
                 </Block>
-                <div className="sm:col-span-2">
-                  <Block icon={<CheckCircle2 className="h-4 w-4" />} title="My responsibilities">
-                    <List items={project.contribution} />
-                  </Block>
-                </div>
-                <div className="sm:col-span-2">
-                  <Block icon={<Wrench className="h-4 w-4" />} title="Technologies used">
-                    <ul className="flex flex-wrap gap-2">
-                      {project.tech.map((t) => (
-                        <li key={t} className="badge">
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </Block>
-                </div>
-                {project.outcome && (
-                  <div className="sm:col-span-2">
-                    <Block icon={<CheckCircle2 className="h-4 w-4" />} title="Outcome">
-                      <p>{project.outcome}</p>
-                    </Block>
-                  </div>
-                )}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6 dark:border-white/10">
-                <p className="text-xs text-slate-500 dark:text-slate-400">No confidential client code, data or architecture is shown.</p>
-                <Link to={`/projects/${project.slug}`} onClick={onClose} className="btn btn-primary">
-                  Full case study <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6 dark:border-white/10">
+                <button type="button" onClick={onClose} className="btn btn-secondary">
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to projects
+                </button>
+                <Link to={`/projects/${project.slug}`} onClick={onClose} className="btn btn-ghost !px-2">
+                  Open as page <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
+              <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">No confidential client code, data or architecture is shown.</p>
             </div>
           </motion.div>
         </motion.div>

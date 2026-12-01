@@ -20,7 +20,7 @@ export function HeroFallback() {
       <div className="relative aspect-square w-[min(78%,22rem)]">
         <div aria-hidden="true" className="absolute -inset-6 rounded-full border border-indigo-300/50 dark:border-lavender-400/30" />
         <div aria-hidden="true" className="absolute -inset-12 rounded-full border border-dashed border-accent-400/40" />
-        <div className="bg-brand-gradient absolute inset-0 rounded-full p-[3px] shadow-2xl shadow-indigo-500/30">
+        <div className="bg-brand-gradient absolute inset-0 rounded-full p-[3px] ">
           {error ? (
             <div role="img" aria-label={profile.name} className="bg-brand-gradient grid h-full w-full place-items-center rounded-full">
               <span className="font-mono text-6xl font-bold text-white">TT</span>
@@ -42,7 +42,7 @@ export function HeroFallback() {
             key={c.label}
             aria-hidden="true"
             style={{ animationDelay: c.delay }}
-            className={`glass animate-float absolute !rounded-xl px-3 py-1.5 font-mono text-xs font-semibold text-heading dark:text-white ${c.className}`}
+            className={`glass animate-float absolute px-3 py-1.5 font-mono text-xs font-semibold text-heading dark:text-white ${c.className}`}
           >
             {c.label}
           </span>

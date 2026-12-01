@@ -18,7 +18,7 @@ export default function NotFound() {
         </p>
         <pre className="mx-auto mt-8 inline-block rounded-xl border border-slate-200 bg-white px-5 py-3 text-left font-mono text-xs text-slate-600 dark:border-white/10 dark:bg-ink-850 dark:text-slate-400">
           <code>
-            <span className="text-brand-600 dark:text-brand-300">return</span> NotFound(<span className="text-emerald-600 dark:text-emerald-400">"Page not found"</span>);
+            <span className="text-brand-600 dark:text-coral">return</span> NotFound(<span className="text-brand-600 dark:text-blush">"Page not found"</span>);
           </code>
         </pre>
         <div className="mt-10 flex flex-wrap justify-center gap-3">

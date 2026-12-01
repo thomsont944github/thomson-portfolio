@@ -15,7 +15,7 @@ export type SkillCategory = {
 export const skillCategories: SkillCategory[] = [
   {
     title: 'Backend Development',
-    color: '#3b82f6',
+    color: '#f58f7c',
     icon: 'server',
     description: 'Enterprise services and APIs on the .NET platform.',
     skills: [
@@ -33,35 +33,35 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Frontend Development',
-    color: '#22d3ee',
+    color: '#f2c4ce',
     icon: 'layout',
     description: 'Responsive, component-based user interfaces.',
     skills: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
   },
   {
     title: 'Database',
-    color: '#10b981',
+    color: '#a3a2a6',
     icon: 'database',
     description: 'Relational data modelling, queries and administration.',
     skills: ['Microsoft SQL Server', 'PostgreSQL', 'MySQL', 'Stored Procedures', 'Triggers'],
   },
   {
     title: 'Cloud & DevOps',
-    color: '#60a5fa',
+    color: '#d6d6d6',
     icon: 'cloud',
     description: 'Cloud platforms, containers and source control.',
     skills: ['Microsoft Azure', 'Docker', 'Git', 'GitHub', 'Bitbucket', 'PowerShell'],
   },
   {
     title: 'Integration & Automation',
-    color: '#2dd4bf',
+    color: '#c0503b',
     icon: 'workflow',
     description: 'Connecting business systems through APIs and workflows.',
     skills: ['Power Automate', 'Power Apps', 'Boomi', 'OAuth 2.0', 'Postman', 'REST API Integrations'],
   },
   {
     title: 'AI & Agentic AI',
-    color: '#818cf8',
+    color: '#ffffff',
     icon: 'brain',
     description: 'LLM-powered agents with structured, validated outputs.',
     skills: [
@@ -75,7 +75,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Tools & Practices',
-    color: '#64748b',
+    color: '#7e7d82',
     icon: 'wrench',
     description: 'Day-to-day engineering tools and delivery practices.',
     skills: ['Visual Studio', 'VS Code', 'Rider', 'PhpStorm', 'Jira', 'Confluence', 'Agile/Scrum'],

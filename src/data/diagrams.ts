@@ -26,15 +26,15 @@ export type DiagramCategory = { name: string; color: string }
 /* ------------------------------------------------------------------ */
 
 export const COLORS = {
-  backend: '#3b82f6', // electric blue
-  frontend: '#22d3ee', // cyan
-  cloud: '#60a5fa', // light blue
-  data: '#10b981', // emerald
-  integration: '#2dd4bf', // teal
-  ai: '#818cf8', // soft indigo
-  neutral: '#94a3b8',
-  success: '#22c55e',
-  review: '#f59e0b',
+  backend: '#f58f7c', // coral
+  frontend: '#f2c4ce', // soft pink
+  cloud: '#d6d6d6', // light grey
+  data: '#a3a2a6', // grey-blush
+  integration: '#c0503b', // deep coral
+  ai: '#ffffff', // white
+  neutral: '#a3a2a6',
+  success: '#f58f7c',
+  review: '#d6d6d6',
 } as const
 
 /* ------------------------------------------------------------------ */
@@ -55,7 +55,7 @@ export const ecosystemCenter: DiagramNode = {
   label: 'THOMSON',
   description:
     'Full Stack .NET Developer | Cloud Engineer with 4+ years of experience building enterprise applications, REST APIs, integrations and AI agents.',
-  color: '#2563eb',
+  color: '#f2c4ce',
   shape: 'sphere',
   position: [0, 0, 0],
   size: 0.75,
@@ -133,7 +133,7 @@ export const cloudNodes: DiagramNode[] = [
   {
     id: 'azure',
     label: 'Microsoft Azure Cloud',
-    color: '#60a5fa',
+    color: '#d6d6d6',
     shape: 'dodecahedron',
     position: [0, -1.7, 0],
     size: 0.55,
